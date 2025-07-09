@@ -35,6 +35,8 @@ dependencies = [
     "pandas>=2.3.0",
     "ai-data-science-team>=0.0.0.9016",
     "ipython>=9.4.0",
+    "strands-agents[openai]>=0.0.1",
+    "strands-agents-tools>=0.0.1",
 ]
 
 
@@ -70,6 +72,7 @@ packages = [
     "self_learning_rules",
     "self_learning_summary",
     "data_transformer_agent",
+    "strand_agents",
 ]
 
     
@@ -97,6 +100,7 @@ packages = [
 "self_learning_rules" = "src/self_learning_rules"
 "self_learning_summary" = "src/self_learning_summary"
 "data_transformer_agent" = "src/data_transformer_agent"
+"strand_agents" = "src/strand_agents"
 
 [tool.setuptools.package-data]
 "*" = ["py.typed"]

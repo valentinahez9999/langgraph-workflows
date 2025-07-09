@@ -16,7 +16,8 @@
     "design_doc_generator": "./src/design_doc_generator/graph.py:build_graph",
     "self_learning": "./src/self_learning/graph.py:graph",
     "self_learning_summary": "./src/self_learning_summary/graph.py:graph",
-    "data_transformer_agent": "./src/data_transformer_agent/graph.py:graph"
+    "data_transformer_agent": "./src/data_transformer_agent/graph.py:graph",
+    "strand_agents": "./src/strand_agents/graph.py:make_graph"
   },
   "env": ".env",
   "http": {
