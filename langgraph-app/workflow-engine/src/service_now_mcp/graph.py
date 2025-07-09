@@ -18,10 +18,9 @@ class InputState:
         default_factory=list
     )
 
-@asynccontextmanager
 async def make_graph():
     try:
-        async with MultiServerMCPClient(
+        client = MultiServerMCPClient(
             {
                 "servicenow": {
                     # make sure you start your weather server on port 8000
@@ -29,16 +28,24 @@ async def make_graph():
                     "transport": "sse",
                 }
             }
-        ) as client:
-            agent = create_react_agent(model, client.get_tools())
+        )
+        
+        # Get tools directly from the client
+        tools = await client.get_tools()
+        agent = create_react_agent(model, tools)
 
-            sub_graph_workflow = StateGraph(InputState)
-            sub_graph_workflow.add_node("executor", agent)
-            sub_graph_workflow.add_edge(START, "executor")
-            sub_graph_workflow.add_edge("executor", END)
-            sub_graph = sub_graph_workflow.compile()
+        sub_graph_workflow = StateGraph(InputState)
+        sub_graph_workflow.add_node("executor", agent)
+        sub_graph_workflow.add_edge(START, "executor")
+        sub_graph_workflow.add_edge("executor", END)
+        sub_graph = sub_graph_workflow.compile()
 
-            yield sub_graph
+        try:
+            return sub_graph
+        finally:
+            # Clean up resources if needed
+            if hasattr(client, 'close'):
+                await client.close()
     except Exception as e:
-        print(e)
-        yield None
+        print(f"Error in make_graph: {e}")
+        return None
